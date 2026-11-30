@@ -1,0 +1,11 @@
+# Copy to .confidential-patterns.txt (gitignored) and list what must never be committed.
+# One case-insensitive regular expression per line. Use \b for whole words, e.g. \bAcmeCorp\b
+# Lines starting with "allow:" are exceptions for false positives, e.g. allow: yourname@yourdomain\.com
+# The scanner reports matches by line number only, so these terms are never echoed.
+#
+# Examples (replace with your own):
+# \bYourEmployer\b
+# \bInternalCodename\b
+# \.corp\.yourcompany\.com
+# \bBOARD-[0-9]{4}\b
+# allow: yourname@yourdomain\.com

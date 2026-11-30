@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "linktriage/run_bundle.schema.json",
+  "title": "RunBundle",
+  "description": "Normalized input for one PCIe link at one corner, written to bundle.json in the bundle folder. Produced by the engine parsers (personal captures) or by the synthetic generator. Raw files sit beside it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bundle_id", "node_id", "link_id", "captured_at", "source", "corner", "link", "margins", "aer"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "node_id": { "type": "string", "minLength": 1 },
+    "link_id": { "type": "string", "minLength": 1, "description": "e.g. node-03/rp-00:01.1" },
+    "rp_bdf": { "type": ["string", "null"] },
+    "ep_bdf": { "type": ["string", "null"] },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "tool", "tool_version"],
+      "properties": {
+        "kind": { "enum": ["personal", "synthetic"] },
+        "tool": { "type": "string", "description": "pcilmr, or the synthetic generator name" },
+        "tool_version": { "type": ["string", "null"] },
+        "seed": { "type": ["integer", "null"] },
+        "raw_files": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "corner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string", "description": "ambient, hot, cold, low-voltage, ..." },
+        "temperature_c": { "type": ["number", "null"] },
+        "voltage": { "enum": ["nominal", "low", "high", null] }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generation_capable", "width_capable", "generation_negotiated", "width_negotiated"],
+      "properties": {
+        "generation_capable": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+        "width_capable": { "type": ["integer", "null"], "minimum": 1 },
+        "generation_negotiated": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+        "width_negotiated": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "margins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["receiver", "lane", "repeat", "timing_left_ui", "timing_right_ui", "voltage_up_mv", "voltage_down_mv"],
+        "properties": {
+          "receiver": { "enum": ["rp_rx", "ep_rx"] },
+          "receiver_number": {
+            "type": ["integer", "null"],
+            "description": "Receiver number as reported (1 = downstream-port receiver, 6 = upstream-port receiver)"
+          },
+          "lane": { "type": "integer", "minimum": 0 },
+          "repeat": { "type": "integer", "minimum": 1 },
+          "timing_left_ui": { "type": ["number", "null"] },
+          "timing_right_ui": { "type": ["number", "null"], "description": "null when the receiver reports one timing direction only" },
+          "voltage_up_mv": { "type": ["number", "null"] },
+          "voltage_down_mv": { "type": ["number", "null"], "description": "null when voltage margining is unsupported or one-sided" },
+          "raw_steps": { "type": ["object", "null"], "description": "Step counts as reported, for audit" }
+        }
+      }
+    },
+    "aer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after"],
+      "properties": {
+        "before": { "$ref": "#/$defs/aer_counts" },
+        "after": { "$ref": "#/$defs/aer_counts" }
+      }
+    },
+    "notes": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "aer_counts": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "correctable": { "type": ["integer", "null"], "minimum": 0 },
+        "nonfatal": { "type": ["integer", "null"], "minimum": 0 },
+        "fatal": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Model ids used by LinkTriage. Change them here, never in code.
+triage: claude-sonnet-5-5      # default agent model
+cheap: claude-haiku-5-5        # completeness checks, summaries (Day 19)
+escalation: claude-opus-5-5    # only if evals justify it (Days 19-20)
+max_tokens: 4096
+temperature: 0

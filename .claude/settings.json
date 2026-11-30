@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(make test)",
+      "Bash(make lint)",
+      "Bash(make eval)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run mypy *)",
+      "Bash(uv run linktriage *)",
+      "Bash(python3 scripts/confidential_scan.py *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git tag *)",
+      "Edit(/evals/golden/**)",
+      "Edit(/config/limits.owner.yaml)"
+    ],
+    "deny": [
+      "Read(/data/private/**)",
+      "Edit(/data/private/**)",
+      "Read(/.confidential-patterns.txt)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

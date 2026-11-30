@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.confidential-patterns.txt
+.claude/settings.local.json
+data/private/
+runs/
+evals/results/

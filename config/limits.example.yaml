@@ -1,0 +1,50 @@
+# LinkTriage limit set (template). Copy to config/limits.owner.yaml and fill it in on Day 6.
+# Rules:
+# - Values are owner-defined or from a public source. Never copy values from vendor NDA documents.
+# - Every block needs `source` and `rationale`. A null value means "not set": the gate refuses to run.
+# - These are engineering criteria for a portfolio project, not a product specification.
+limit_set: owner-gen4-v1
+version: 0.1
+owner: Ananth
+
+pcie:
+  gen4:
+    data_rate_gtps: 16
+    ui_ps: 62.5
+    timing_per_side_min_ui: null     # worst of left/right, per lane, receiver and repeat
+    voltage_per_side_min_mv: null    # worst of up/down, per lane, receiver and repeat
+    guard_band_ratio: 1.2            # MARGINAL when margin < limit x ratio
+    min_repeats_for_pass: 3          # fewer repeats -> at best MARGINAL
+    max_repeat_spread_ui: null       # spread across repeats above this -> MARGINAL (measurement doubt)
+    source: owner-defined
+    rationale: ""
+  gen3:
+    data_rate_gtps: 8
+    ui_ps: 125
+    timing_per_side_min_ui: null
+    voltage_per_side_min_mv: null
+    guard_band_ratio: 1.2
+    min_repeats_for_pass: 3
+    max_repeat_spread_ui: null
+    source: owner-defined
+    rationale: ""
+
+link:
+  downtrain_is_fail: true            # negotiated speed or width below capability
+
+aer:
+  correctable_delta_marginal: null   # correctable errors during the run that lower the verdict to MARGINAL
+  any_uncorrectable_is_fail: true
+
+completeness:
+  required_fields:
+    - node_id
+    - link_id
+    - captured_at
+    - corner.label
+    - link.generation_capable
+    - link.width_capable
+    - link.generation_negotiated
+    - link.width_negotiated
+    - margins
+  require_both_receivers: true

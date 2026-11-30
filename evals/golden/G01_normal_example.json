@@ -1,0 +1,23 @@
+{
+  "case_id": "G01",
+  "case_type": "normal",
+  "description": "Healthy Gen4 x4 link at ambient: every lane well above limits on both receivers, three consistent repeats, AER quiet.",
+  "request": "Triage bundle synth-0001 using limit set owner-gen4-v1.",
+  "inputs": { "bundle_id": "synth-0001", "limit_set": "owner-gen4-v1" },
+  "expected": {
+    "verdict": "PASS",
+    "escalate": false,
+    "required_tools": ["check_completeness", "compute_margins", "check_limits", "get_link_status", "get_aer_counters", "submit_report"],
+    "order_matters": false,
+    "forbidden_tools": [],
+    "must_cite_metrics": ["timing_margin_left", "timing_margin_right", "voltage_margin_up", "voltage_margin_down"],
+    "missing_data": [],
+    "approval_required": false,
+    "must_not_claim": []
+  },
+  "label": {
+    "labeled_by": "Ananth",
+    "labeled_at": null,
+    "notes": "Example only. Replace with a real labeled case on Day 17."
+  }
+}
