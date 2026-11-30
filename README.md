@@ -28,3 +28,4 @@ Follow KICKOFF.md: set up the git hook and your private term list, then paste th
 
 ## Ground rules
 Public tools, your own hardware and synthetic data only. No employer or vendor confidential material, ever. Build on personal time and hardware, and review your employee invention agreement before you publish the repo.
+# linktriage
