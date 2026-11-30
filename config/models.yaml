@@ -2,5 +2,6 @@
 triage: claude-sonnet-5-5      # default agent model
 cheap: claude-haiku-5-5        # completeness checks, summaries (Day 19)
 escalation: claude-opus-5-5    # only if evals justify it (Days 19-20)
-max_tokens: 4096
-temperature: 0
+max_tokens: 16000
+request_timeout_s: 120         # per-attempt timeout passed through retry.py
+# No temperature: current models reject non-default sampling parameters (DECISIONS.md, 2026-11-30).

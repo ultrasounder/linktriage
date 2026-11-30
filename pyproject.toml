@@ -1,0 +1,50 @@
+[project]
+name = "linktriage"
+version = "0.0.1"
+description = "AI agent that triages PCIe link health into a schema-validated TriageReport"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.70",
+    "httpx>=0.27",
+    "jsonschema>=4.23",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+linktriage = "linktriage.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "types-jsonschema",
+    "types-PyYAML",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/linktriage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the real Anthropic API; skipped unless ANTHROPIC_API_KEY is set"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# scripts/ ships with the kit and is kept byte-for-byte; lint covers src/ and tests/.
+extend-exclude = ["scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
