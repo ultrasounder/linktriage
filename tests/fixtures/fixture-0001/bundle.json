@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "fixture-0001",
+  "node_id": "synth-node-01",
+  "link_id": "synth-node-01/rp-0",
+  "rp_bdf": null,
+  "ep_bdf": null,
+  "captured_at": "2026-11-30T00:00:00Z",
+  "source": {
+    "kind": "synthetic",
+    "tool": "hand-written test fixture",
+    "tool_version": null,
+    "seed": null,
+    "raw_files": []
+  },
+  "corner": { "label": "ambient", "temperature_c": null, "voltage": "nominal" },
+  "link": {
+    "generation_capable": 4,
+    "width_capable": 1,
+    "generation_negotiated": 4,
+    "width_negotiated": 1
+  },
+  "margins": [
+    {
+      "receiver": "rp_rx",
+      "receiver_number": 1,
+      "lane": 0,
+      "repeat": 1,
+      "timing_left_ui": 0.3,
+      "timing_right_ui": 0.3,
+      "voltage_up_mv": 50,
+      "voltage_down_mv": 50,
+      "raw_steps": null
+    },
+    {
+      "receiver": "ep_rx",
+      "receiver_number": 6,
+      "lane": 0,
+      "repeat": 1,
+      "timing_left_ui": 0.3,
+      "timing_right_ui": 0.3,
+      "voltage_up_mv": 50,
+      "voltage_down_mv": 50,
+      "raw_steps": null
+    }
+  ],
+  "aer": {
+    "before": { "correctable": 0, "nonfatal": 0, "fatal": 0 },
+    "after": { "correctable": 0, "nonfatal": 0, "fatal": 0 }
+  },
+  "notes": "Hand-written placeholder values for loop tests only. Not measured and not labeled."
+}
